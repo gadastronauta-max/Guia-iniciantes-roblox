@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, minimum-scale=0.5">
+  <title>Guia Roblox • Cadastro e Controles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0055ff;
+      font-family: 'Segoe UI', 'Gotham', 'Arial Rounded', 'Helvetica Neue', sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .main-container {
+      width: 100%;
+      height: 100%;
+      background: #0055ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* AVISO PARA PC */
+    .pc-warning {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #1a1a2e;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-size: 1.5rem;
+      text-align: center;
+      padding: 30px;
+      gap: 20px;
+    }
+
+    .pc-warning .warning-icon {
+      font-size: 5rem;
+    }
+
+    .pc-warning h2 {
+      font-size: 2rem;
+      color: #ff6b6b;
+    }
+
+    .pc-warning p {
+      font-size: 1.2rem;
+      color: #cccccc;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* ANIMAÇÃO INICIAL */
+    .intro-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0055ff;
+      z-index: 100;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .intro-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Logo personalizada - quadrado branco com R azul */
+    .logo-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .content-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #0055ff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px 20px 40px;
+      scroll-behavior: smooth;
+    }
+
+    .content-hidden {
+      display: none;
+    }
+
+    /* Logo pequena no topo */
+    .small-logo-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 25px 0 10px;
+      flex-shrink: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #0055ff;
+    }
+
+    .small-logo-container.hidden-logo {
+      opacity: 0;
+      transform: translateY(-30px);
+      pointer-events: none;
+    }
+
+    .small-logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+
+    /* BOTÕES DE NAVEGAÇÃO */
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      margin: 10px 0 20px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 80px;
+      z-index: 9;
+      background: #0055ff;
+      padding: 8px 0;
+    }
+
+    .nav-btn {
+      background: #ffffff;
+      color: #0055ff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: #0055ff;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.5), 0 6px 18px rgba(0,0,0,0.4);
+      transform: scale(1.05);
+    }
+
+    /* Área do texto */
+    .text-area {
+      width: 100%;
+      max-width: 750px;
+      flex: 1;
+      padding: 10px 10px 30px;
+    }
+
+    .guide-text {
+      white-space: pre-wrap;
+      font-weight: 500;
+      color: #ffffff;
+      font-size: 1.15rem;
+      line-height: 2.0;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      word-break: break-word;
+    }
+
+    .guide-text b {
+      color: #ffffff;
+      font-weight: 800;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .guide-text .separator {
+      display: block;
+      margin: 10px 0;
+      color: #d0e0ff;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .note-under {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 15px 0 25px;
+      flex-shrink: 0;
+    }
+
+    /* Scrollbar */
+    .content-wrapper::-webkit-scrollbar {
+      width: 10px;
+    }
+    .content-wrapper::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    .content-wrapper::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.4);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .logo-img {
+        width: 130px;
+        height: 130px;
+      }
+      .guide-text {
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+      .small-logo {
+        width: 50px;
+        height: 50px;
+      }
+      .nav-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- AVISO PARA PC -->
+  <div class="pc-warning" id="pcWarning">
+    <div class="warning-icon">🖥️</div>
+    <h2>Ops! Este guia é para celular</h2>
+    <p>Este código foi feito para você abrir no <b>celular</b> e aprender os controles do PC enquanto está longe do computador.</p>
+    <p>Abra este link no seu <b>smartphone</b> para ver o guia! 📱</p>
+    <p style="font-size: 0.9rem; color: #888; margin-top: 20px;">(No computador a gente joga, no celular a gente estuda os controles 😉)</p>
+  </div>
+
+  <div class="main-container" id="mainContainer">
+    
+    <!-- ANIMAÇÃO DE ABERTURA -->
+    <div class="intro-animation" id="introAnimation">
+      <!-- LOGO PERSONALIZADA: Quadrado branco com pontas levemente arredondadas e R azul -->
+      <img 
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='15' y='15' width='170' height='170' rx='20' ry='20' fill='white' stroke='%23e0e0e0' stroke-width='3'/%3E%3Ctext x='100' y='148' font-size='140' font-weight='900' fill='%230055ff' text-anchor='middle' font-family='Arial, sans-serif'%3ER%3C/text%3E%3C/svg%3E"
+        alt="Logo Roblox"
+        class="logo-img"
+        id="animatedLogo"
+      />
+    </div>
+
+    <!-- CONTEÚDO DO TEXTO -->
+    <div class="content-wrapper content-hidden" id="contentArea">
+      <!-- Logo pequena no topo -->
+      <div class="small-logo-container" id="smallLogoContainer">
+        <img 
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='15' y='15' width='170' height='170' rx='20' ry='20' fill='white' stroke='%23e0e0e0' stroke-width='3'/%3E%3Ctext x='100' y='148' font-size='140' font-weight='900' fill='%230055ff' text-anchor='middle' font-family='Arial, sans-serif'%3ER%3C/text%3E%3C/svg%3E"
+          alt="Logo Roblox"
+          class="small-logo"
+        />
+      </div>
+
+      <!-- BOTÕES DE NAVEGAÇÃO -->
+      <div class="nav-buttons">
+        <button class="nav-btn active" id="btnCadastro" onclick="switchText('cadastro')">📝 Cadastro</button>
+        <button class="nav-btn" id="btnJogar" onclick="switchText('jogar')">🎮 Como Jogar</button>
+      </div>
+      
+      <!-- Texto do CADASTRO -->
+      <div class="text-area" id="textCadastro">
+        <div class="guide-text">
+<b>Seu aniversário:</b> M/D/A, se voce for uma pessoa muita preocupada com a segurança, coloque o aniversário falso
+
+<b>Nome:</b> use um nome bonito com números pequenos pra não se esquecer
+
+<b>Senha:</b> coloque o mesmo nome ou diferente, números PEQUENOS
+
+<b>Género:</b> coloque oque você é
+e clique em <b>cadastre:</b> Pronto pra jogar!
+        </div>
+      </div>
+
+      <!-- Texto do COMO JOGAR -->
+      <div class="text-area" id="textJogar" style="display: none;">
+        <div class="guide-text">
+<b>W</b>(pra frente)  |  <b>Space</b>:pula
+<b>A</b>(Esquerdo)   |  <b>ESC</b>: menu
+<b>S</b>(Atrás)     |  <b>L</b>: sair do jg
+<b>D</b>(Direito)   |  <b>Shift</b>: correr/mexer camera
+<span class="separator">__________________</span>
+<b>Setas</b>:mexer a camera/andar
+
+<b>E</b>: pegar 
+<b>Mouse</b>: clicar
+<b>Numeros</b>: itens (se voce tiver ou pegar)
+
+<b>Shift + W</b> = Correr (só em ALGUNS jogos)
+
+<b>Mouse + botão direito</b> = mexer a câmera
+
+<b>Scroll</b>(Roda do mouse) = mexer verticalmente o menu da <b>"PLATAFORMA(Roblox)"</b>
+        </div>
+      </div>
+      
+      <div class="note-under">
+        ⬆️ Arraste para cima/baixo para ler tudo
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const pcWarning = document.getElementById('pcWarning');
+      const mainContainer = document.getElementById('mainContainer');
+      const introDiv = document.getElementById('introAnimation');
+      const logoImg = document.getElementById('animatedLogo');
+      const contentArea = document.getElementById('contentArea');
+      const smallLogoContainer = document.getElementById('smallLogoContainer');
+      
+      const btnCadastro = document.getElementById('btnCadastro');
+      const btnJogar = document.getElementById('btnJogar');
+      const textCadastro = document.getElementById('textCadastro');
+      const textJogar = document.getElementById('textJogar');
+
+      // Verifica se é celular
+      function isMobile() {
+        return /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent) || 
+               (window.innerWidth <= 768 && 'ontouchstart' in window);
+      }
+
+      if (!isMobile()) {
+        pcWarning.style.display = 'flex';
+        if (mainContainer) mainContainer.style.display = 'none';
+        return;
+      }
+
+      // Função para trocar entre os textos
+      window.switchText = function(type) {
+        if (type === 'cadastro') {
+          textCadastro.style.display = 'block';
+          textJogar.style.display = 'none';
+          btnCadastro.classList.add('active');
+          btnJogar.classList.remove('active');
+          contentArea.scrollTop = 0;
+        } else if (type === 'jogar') {
+          textCadastro.style.display = 'none';
+          textJogar.style.display = 'block';
+          btnJogar.classList.add('active');
+          btnCadastro.classList.remove('active');
+          contentArea.scrollTop = 0;
+        }
+      };
+
+      // Animação da logo
+      let animationId = null;
+      let rotationAngle = 0;
+      let rotationSpeed = 0;
+      let phase = 'idle';
+      let timers = [];
+
+      function clearAllTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      }
+
+      function animateRotation() {
+        if (phase === 'spinning') {
+          rotationSpeed = Math.min(rotationSpeed + 0.12, 12);
+          rotationAngle = (rotationAngle + rotationSpeed) % 360;
+          logoImg.style.transform = `rotate(${rotationAngle}deg)`;
+          animationId = requestAnimationFrame(animateRotation);
+        } else if (phase === 'vanishing') {
+          rotationSpeed *= 0.94;
+          if (rotationSpeed < 0.15) {
+            rotationSpeed = 0;
+            logoImg.style.transform = `rotate(${rotationAngle}deg)`;
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            return;
+          }
+          rotationAngle = (rotationAngle + rotationSpeed) % 360;
+          logoImg.style.transform = `rotate(${rotationAngle}deg)`;
+          animationId = requestAnimationFrame(animateRotation);
+        }
+      }
+
+      function startIntroSequence() {
+        clearAllTimers();
+        
+        phase = 'idle';
+        rotationAngle = 0;
+        rotationSpeed = 0;
+        logoImg.style.transform = 'rotate(0deg)';
+        introDiv.classList.remove('intro-hidden');
+        contentArea.classList.add('content-hidden');
+        
+        const t1 = setTimeout(() => {
+          phase = 'spinning';
+          rotationSpeed = 0.3;
+          animateRotation();
+          
+          const t2 = setTimeout(() => {
+            phase = 'vanishing';
+            
+            const t3 = setTimeout(() => {
+              if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+              }
+              introDiv.classList.add('intro-hidden');
+              contentArea.classList.remove('content-hidden');
+              phase = 'idle';
+              textCadastro.style.display = 'block';
+              textJogar.style.display = 'none';
+              btnCadastro.classList.add('active');
+              btnJogar.classList.remove('active');
+            }, 500);
+            timers.push(t3);
+            
+          }, 3000);
+          timers.push(t2);
+          
+        }, 2000);
+        timers.push(t1);
+      }
+
+      // Esconde logo pequena ao rolar
+      contentArea.addEventListener('scroll', function() {
+        if (contentArea.scrollTop > 30) {
+          smallLogoContainer.classList.add('hidden-logo');
+        } else {
+          smallLogoContainer.classList.remove('hidden-logo');
+        }
+      });
+
+      window.addEventListener('load', () => {
+        setTimeout(startIntroSequence, 300);
+      });
+
+      window.addEventListener('beforeunload', () => {
+        clearAllTimers();
+      });
+    })();
+  </script>
+</body>
+</html>
